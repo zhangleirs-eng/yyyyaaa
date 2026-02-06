@@ -1,0 +1,5 @@
+{
+  "name": "WeChat Pay 万森",
+  "description": "A high-fidelity WeChat payment notification simulator with inline editing capabilities, allowing users to customize payment details like amounts, times, and remarks directly on the UI.",
+  "requestFramePermissions": []
+}

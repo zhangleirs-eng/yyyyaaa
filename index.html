@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- 关键：theme-color 让系统状态栏背景色与 App 统一，消除黑色断层 -->
+    <meta name="theme-color" content="#ededed">
+    <!-- 显式禁止全屏模式，确保系统通知栏（时间、电量）始终可见 -->
+    <meta name="apple-mobile-web-app-capable" content="no">
+    <meta name="mobile-web-app-capable" content="no">
+    <title>微信支付</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --wechat-bg: #ededed;
+        }
+
+        html, body {
+            background-color: var(--wechat-bg);
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            /* 确保背景色能填充到屏幕最顶端，即使是通知栏下方 */
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* 优化：内容不再重叠通知栏，而是从其下方开始展示 */
+        .safe-top {
+            /* env(safe-area-inset-top) 在非全屏下通常为 0，所以我们加一个基础边距 */
+            padding-top: calc(env(safe-area-inset-top) + 8px);
+        }
+
+        /* 详情页逻辑一致 */
+        .safe-top-detail {
+            padding-top: calc(env(safe-area-inset-top) + 8px);
+            background-color: #f2f2f2;
+        }
+
+        .wechat-amount-font {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 500;
+        }
+
+        ::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[#ededed] hide-scrollbar">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
